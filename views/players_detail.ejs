@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %>の打撃成績</title>
+</head>
+<body>
+  <h2><%= data.name %>の打撃成績</h2>
+
+  <table>
+    <tr><th>所属チーム</th><td><%= data.team %></td></tr>
+    <tr><th>守備位置</th><td><%= data.position %></td></tr>
+    <tr><th>年度</th><td><%= data.year %></td></tr>
+    <tr><th>出場試合数</th><td><%= data.games %></td></tr>
+    <tr><th>打率</th><td><%= data.average.toFixed(3) %></td></tr>
+    <tr><th>本塁打数</th><td><%= data.homeRuns %></td></tr>
+    <tr><th>打点</th><td><%= data.rbi %></td></tr>
+  </table>
+
+  <a href="/players">選手一覧に戻る</a>
+</body>
+</html>

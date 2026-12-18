@@ -39,6 +39,46 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
+const players = [
+  {
+    id: 1,
+    name: "藤原 恭大",
+    team: "千葉ロッテマリーンズ",
+    position: "外野手",
+    year: 2026,
+    games: 108,
+    average: 0.253,
+    homeRuns: 8,
+    rbi: 40
+  },
+  {
+    id: 2,
+    name: "西川 史礁",
+    team: "千葉ロッテマリーンズ",
+    position: "外野手",
+    year: 2026,
+    games: 136,
+    average: 0.290,
+    homeRuns: 8,
+    rbi: 53
+  },
+];
+
+app.get("/players", (req, res) => {
+  res.render("players", { data: players });
+});
+
+app.get("/players/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const player = players[number];
+
+  if (!player) {
+    return res.status(404).send("選手が見つかりません．");
+  }
+
+  res.render("players_detail", { data: player });
+});
+
 app.get("/keiyo2", (req, res) => {
   res.render('keiyo2', {data: station2} );
 });

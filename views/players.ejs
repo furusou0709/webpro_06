@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>千葉ロッテマリーンズ野手一覧</title>
+</head>
+<body>
+  <h2>選手一覧</h2>
+
+  <table>
+    <tr><th>選手名</th><th>所属チーム</th><th>守備位置</th></tr>
+    <% let number = 0; %>
+    <% for (const row of data) { %>
+      <tr>
+        <td><a href="/players/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.team %></td>
+        <td><%= row.position %></td>
+      </tr>
+      <% number += 1; %>
+    <% } %>
+  </table>
+</body>
+</html>
