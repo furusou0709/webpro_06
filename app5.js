@@ -68,6 +68,10 @@ app.get("/players", (req, res) => {
   res.render("players", { data: players });
 });
 
+app.get("/players/create", (req, res) => {
+  res.redirect("/public/players_new.html");
+});
+
 app.get("/players/:number", (req, res) => {
   const number = Number(req.params.number);
   const player = players[number];
@@ -76,7 +80,68 @@ app.get("/players/:number", (req, res) => {
     return res.status(404).send("選手が見つかりません．");
   }
 
-  res.render("players_detail", { data: player });
+  res.render("players_detail", { data: player, number });
+});
+
+app.post("/players", (req, res) => {
+  const id = Math.max(0, ...players.map(player => player.id)) + 1;
+
+  const newPlayer = {
+    id,
+    name: req.body.name,
+    team: req.body.team,
+    position: req.body.position,
+    year: Number(req.body.year),
+    games: Number(req.body.games),
+    average: Number(req.body.average),
+    homeRuns: Number(req.body.homeRuns),
+    rbi: Number(req.body.rbi)
+  };
+
+  players.push(newPlayer);
+  res.redirect("/players");
+});
+
+app.get("/players/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const player = players[number];
+
+  if (!player) {
+    return res.status(404).send("選手が見つかりません．");
+  }
+
+  res.render("players_edit", { data: player, number });
+});
+
+app.post("/players/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const player = players[number];
+
+  if (!player) {
+    return res.status(404).send("選手が見つかりません．");
+  }
+
+  player.name = req.body.name;
+  player.team = req.body.team;
+  player.position = req.body.position;
+  player.year = Number(req.body.year);
+  player.games = Number(req.body.games);
+  player.average = Number(req.body.average);
+  player.homeRuns = Number(req.body.homeRuns);
+  player.rbi = Number(req.body.rbi);
+
+  res.redirect("/players");
+});
+
+app.get("/players/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  if (!Number.isInteger(number) || number < 0 || number >= players.length) {
+    return res.status(404).send("選手が見つかりません．");
+  }
+
+  players.splice(number, 1);
+  res.redirect("/players");
 });
 
 app.get("/keiyo2", (req, res) => {

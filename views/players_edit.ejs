@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手の編集</title>
+</head>
+<body>
+  <h2>選手の編集</h2>
+
+  <form action="/players/update/<%= number %>" method="POST">
+    <p><label>選手名 <input name="name" value="<%= data.name %>" required></label></p>
+    <p><label>所属チーム <input name="team" value="<%= data.team %>" required></label></p>
+    <p><label>守備位置 <input name="position" value="<%= data.position %>" required></label></p>
+    <p><label>年度 <input type="number" name="year" value="<%= data.year %>" required></label></p>
+    <p><label>出場試合数 <input type="number" name="games" value="<%= data.games %>" required></label></p>
+    <p><label>打率 <input type="number" name="average" step="0.001" value="<%= data.average %>" required></label></p>
+    <p><label>本塁打数 <input type="number" name="homeRuns" value="<%= data.homeRuns %>" required></label></p>
+    <p><label>打点 <input type="number" name="rbi" value="<%= data.rbi %>" required></label></p>
+    <input type="submit" value="更新">
+  </form>
+
+  <a href="/players">一覧に戻る</a>
+</body>
+</html>

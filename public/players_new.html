@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手の新規登録</title>
+</head>
+<body>
+  <h2>選手の新規登録</h2>
+
+  <form action="/players" method="POST">
+    <p><label>選手名 <input name="name" required></label></p>
+    <p><label>所属チーム <input name="team" required></label></p>
+    <p><label>守備位置 <input name="position" required></label></p>
+    <p><label>年度 <input type="number" name="year" required></label></p>
+    <p><label>出場試合数 <input type="number" name="games" required></label></p>
+    <p><label>打率 <input type="number" name="average" step="0.001" required></label></p>
+    <p><label>本塁打数 <input type="number" name="homeRuns" required></label></p>
+    <p><label>打点 <input type="number" name="rbi" required></label></p>
+    <input type="submit" value="登録">
+  </form>
+
+  <a href="/players">一覧に戻る</a>
+</body>
+</html>
