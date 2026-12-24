@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>作品の新規登録</title>
+</head>
+<body>
+  <h2>作品の新規登録</h2>
+
+  <form action="/pokemon" method="POST">
+    <p><label>作品名 <input name="title" required></label></p>
+    <p><label>発売年 <input type="number" name="releaseYear" min="1" required></label></p>
+    <p><label>対応機種 <input name="platform" required></label></p>
+    <p><label>舞台の地方 <input name="region"></label></p>
+    <p><label>最初に選べるポケモン <input name="starters"></label></p>
+    <p><label>作品の特徴 <textarea name="features" rows="4"></textarea></label></p>
+    <p><label>感想 <textarea name="comment" rows="4"></textarea></label></p>
+    <button type="submit">登録</button>
+  </form>
+
+  <a href="/pokemon">作品一覧に戻る</a>
+</body>
+</html>

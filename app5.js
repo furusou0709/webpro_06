@@ -282,6 +282,153 @@ app.get("/yoasobi/delete/:number", (req, res) => {
   res.redirect("/yoasobi");
 });
 
+const pokemonGames = [
+  {
+    id: 1,
+    title: "ポケットモンスター 赤",
+    releaseYear: 1996,
+    platform: "ゲームボーイ",
+    region: "カントー地方",
+    starters: "フシギダネ・ヒトカゲ・ゼニガメ",
+    features: "通信ケーブルを使ってポケモンを交換できる．",
+    comment: ""
+  },
+  {
+    id: 2,
+    title: "ポケットモンスター 金",
+    releaseYear: 1999,
+    platform: "ゲームボーイ・ゲームボーイカラー",
+    region: "ジョウト地方",
+    starters: "チコリータ・ヒノアラシ・ワニノコ",
+    features: "前作のポケモンに新しい進化先が加わった．",
+    comment: ""
+  }
+];
+
+function getPokemonFormError(body) {
+  const values = [
+    body.title, body.releaseYear, body.platform, body.region,
+    body.starters, body.features, body.comment
+  ];
+
+  for (const value of values) {
+    if (typeof value !== "string") {
+      return "入力内容を確認してください．";
+    }
+  }
+
+  const year = Number(body.releaseYear);
+
+  if (body.title.trim() === "" || body.platform.trim() === "" ||
+      year < 1 || year % 1 !== 0) {
+    return "作品名・発売年・対応機種を確認してください．";
+  }
+
+  return "";
+}
+
+app.get("/pokemon", (req, res) => {
+  res.render("pokemon", { data: pokemonGames });
+});
+
+app.get("/pokemon/create", (req, res) => {
+  res.redirect("/public/pokemon_new.html");
+});
+
+app.get("/pokemon/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const game = pokemonGames[number];
+
+  if (!game) {
+    return res.status(404).send("作品が見つかりません．");
+  }
+
+  res.render("pokemon_detail", { data: game, number: number });
+});
+
+app.post("/pokemon", (req, res) => {
+  const body = req.body || {};
+  const error = getPokemonFormError(body);
+
+  if (error) {
+    return res.status(400).send(error);
+  }
+
+  let id = 1;
+
+  for (const game of pokemonGames) {
+    if (game.id >= id) {
+      id = game.id + 1;
+    }
+  }
+
+  const newGame = {
+    id: id,
+    title: body.title.trim(),
+    releaseYear: Number(body.releaseYear),
+    platform: body.platform.trim(),
+    region: body.region,
+    starters: body.starters,
+    features: body.features,
+    comment: body.comment
+  };
+
+  pokemonGames.push(newGame);
+  res.redirect("/pokemon");
+});
+
+app.get("/pokemon/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const game = pokemonGames[number];
+
+  if (!game) {
+    return res.status(404).send("作品が見つかりません．");
+  }
+
+  res.render("pokemon_edit", { data: game, number: number });
+});
+
+app.post("/pokemon/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const game = pokemonGames[number];
+
+  if (!game) {
+    return res.status(404).send("作品が見つかりません．");
+  }
+
+  const body = req.body || {};
+  const error = getPokemonFormError(body);
+
+  if (error) {
+    return res.status(400).send(error);
+  }
+
+  game.title = body.title.trim();
+  game.releaseYear = Number(body.releaseYear);
+  game.platform = body.platform.trim();
+  game.region = body.region;
+  game.starters = body.starters;
+  game.features = body.features;
+  game.comment = body.comment;
+
+  res.redirect("/pokemon");
+});
+
+app.get("/pokemon/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  if (String(number) !== req.params.number || !pokemonGames[number]) {
+    return res.status(404).send("作品が見つかりません．");
+  }
+
+  // HEADでのアクセスでは作品を削除しない．
+  if (req.method === "GET") {
+    pokemonGames.splice(number, 1);
+  }
+
+  res.redirect("/pokemon");
+});
+
 app.get("/keiyo2", (req, res) => {
   res.render('keiyo2', {data: station2} );
 });

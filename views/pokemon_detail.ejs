@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.title %>の詳細</title>
+</head>
+<body>
+  <h2><%= data.title %>の詳細</h2>
+
+  <table>
+    <tr><th>発売年</th><td><%= data.releaseYear %>年</td></tr>
+    <tr><th>対応機種</th><td><%= data.platform %></td></tr>
+    <tr><th>舞台の地方</th><td><%= data.region %></td></tr>
+    <tr><th>最初に選べるポケモン</th><td><%= data.starters %></td></tr>
+    <tr><th>作品の特徴</th><td><%= data.features %></td></tr>
+    <tr><th>感想</th><td><%= data.comment || "未入力" %></td></tr>
+  </table>
+
+  <a href="/pokemon/edit/<%= number %>">編集</a>
+  <a href="/pokemon/delete/<%= number %>">削除</a>
+  <a href="/pokemon">作品一覧に戻る</a>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>歴代ポケモン作品一覧</title>
+</head>
+<body>
+  <h2>歴代ポケモン作品一覧</h2>
+
+  <% if (data.length === 0) { %>
+    <p>登録された作品はありません．</p>
+  <% } else { %>
+    <table>
+      <tr><th>作品名</th><th>発売年</th><th>対応機種</th></tr>
+      <% let number = 0; %>
+      <% for (const game of data) { %>
+        <tr>
+          <td><a href="/pokemon/<%= number %>"><%= game.title %></a></td>
+          <td><%= game.releaseYear %>年</td>
+          <td><%= game.platform %></td>
+        </tr>
+        <% number += 1; %>
+      <% } %>
+    </table>
+  <% } %>
+
+  <a href="/pokemon/create">追加</a>
+</body>
+</html>
