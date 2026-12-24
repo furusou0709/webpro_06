@@ -86,7 +86,13 @@ app.get("/players/:number", (req, res) => {
 });
 
 app.post("/players", (req, res) => {
-  const id = Math.max(0, ...players.map(player => player.id)) + 1;
+  let id = 1;
+
+  for (const player of players) {
+    if (player.id >= id) {
+      id = player.id + 1;
+    }
+  }
 
   const newPlayer = {
     id,
@@ -138,14 +144,13 @@ app.post("/players/update/:number", (req, res) => {
 app.get("/players/delete/:number", (req, res) => {
   const number = Number(req.params.number);
 
-  if (!Number.isInteger(number) || number < 0 || number >= players.length) {
+  if (!players[number]) {
     return res.status(404).send("選手が見つかりません．");
   }
 
   players.splice(number, 1);
   res.redirect("/players");
 });
-
 
 const yoasobiSongs = [
   {
@@ -168,15 +173,23 @@ const yoasobiSongs = [
   },
 ];
 
-function readYoasobiForm(body = {}) {
-  const { title, releaseDate, album, duration, originalWork, comment } = body;
-  const values = [title, releaseDate, album, duration, originalWork, comment];
-
-  if (values.some(value => typeof value !== "string") || !title.trim() || !releaseDate.trim()) {
-    return null;
+function isValidSongForm(body) {
+  if (!body) {
+    return false;
   }
 
-  return { title: title.trim(), releaseDate, album, duration, originalWork, comment };
+  const values = [
+    body.title, body.releaseDate, body.album,
+    body.duration, body.originalWork, body.comment
+  ];
+
+  for (const value of values) {
+    if (typeof value !== "string") {
+      return false;
+    }
+  }
+
+  return body.title.trim() !== "" && body.releaseDate.trim() !== "";
 }
 
 app.get("/yoasobi", (req, res) => {
@@ -199,14 +212,29 @@ app.get("/yoasobi/:number", (req, res) => {
 });
 
 app.post("/yoasobi", (req, res) => {
-  const fields = readYoasobiForm(req.body);
-
-  if (!fields) {
+  if (!isValidSongForm(req.body)) {
     return res.status(400).send("曲名と発売日を入力してください．");
   }
 
-  const id = Math.max(0, ...yoasobiSongs.map(song => song.id)) + 1;
-  yoasobiSongs.push({ id, ...fields });
+  let id = 1;
+
+  for (const song of yoasobiSongs) {
+    if (song.id >= id) {
+      id = song.id + 1;
+    }
+  }
+
+  const newSong = {
+    id: id,
+    title: req.body.title.trim(),
+    releaseDate: req.body.releaseDate,
+    album: req.body.album,
+    duration: req.body.duration,
+    originalWork: req.body.originalWork,
+    comment: req.body.comment
+  };
+
+  yoasobiSongs.push(newSong);
   res.redirect("/yoasobi");
 });
 
@@ -229,20 +257,24 @@ app.post("/yoasobi/update/:number", (req, res) => {
     return res.status(404).send("楽曲が見つかりません．");
   }
 
-  const fields = readYoasobiForm(req.body);
-
-  if (!fields) {
+  if (!isValidSongForm(req.body)) {
     return res.status(400).send("曲名と発売日を入力してください．");
   }
 
-  yoasobiSongs[number] = { id: song.id, ...fields };
+  song.title = req.body.title.trim();
+  song.releaseDate = req.body.releaseDate;
+  song.album = req.body.album;
+  song.duration = req.body.duration;
+  song.originalWork = req.body.originalWork;
+  song.comment = req.body.comment;
+
   res.redirect("/yoasobi");
 });
 
 app.get("/yoasobi/delete/:number", (req, res) => {
   const number = Number(req.params.number);
 
-  if (!Number.isInteger(number) || number < 0 || number >= yoasobiSongs.length) {
+  if (!yoasobiSongs[number]) {
     return res.status(404).send("楽曲が見つかりません．");
   }
 
