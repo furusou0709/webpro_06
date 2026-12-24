@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>YOASOBI楽曲一覧</title>
+</head>
+<body>
+  <h2>YOASOBI楽曲一覧</h2>
+
+  <% if (data.length === 0) { %>
+    <p>登録された楽曲はありません．</p>
+  <% } else { %>
+    <table>
+      <tr><th>曲名</th><th>発売日</th></tr>
+      <% let number = 0; %>
+      <% for (const song of data) { %>
+        <tr>
+          <td><a href="/yoasobi/<%= number %>"><%= song.title %></a></td>
+          <td><%= song.releaseDate %></td>
+        </tr>
+        <% number += 1; %>
+      <% } %>
+    </table>
+  <% } %>
+
+  <a href="/yoasobi/create">追加</a>
+</body>
+</html>

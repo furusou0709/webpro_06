@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>楽曲の新規登録</title>
+</head>
+<body>
+  <h2>楽曲の新規登録</h2>
+
+  <form action="/yoasobi" method="POST">
+    <p><label>曲名 <input name="title" required></label></p>
+    <p><label>発売日 <input type="date" name="releaseDate" required></label></p>
+    <p><label>収録作品 <input name="album"></label></p>
+    <p><label>曲の長さ <input name="duration" placeholder="3:33"></label></p>
+    <p><label>原作 <input name="originalWork"></label></p>
+    <p><label>感想 <textarea name="comment" rows="4"></textarea></label></p>
+    <button type="submit">登録</button>
+  </form>
+
+  <a href="/yoasobi">楽曲一覧に戻る</a>
+</body>
+</html>

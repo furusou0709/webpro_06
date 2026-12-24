@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.title %>の詳細</title>
+</head>
+<body>
+  <h2><%= data.title %>の詳細</h2>
+
+  <table>
+    <tr><th>発売日</th><td><%= data.releaseDate %></td></tr>
+    <tr><th>収録作品</th><td><%= data.album || "未入力" %></td></tr>
+    <tr><th>曲の長さ</th><td><%= data.duration || "未入力" %></td></tr>
+    <tr><th>原作</th><td><%= data.originalWork || "未入力" %></td></tr>
+    <tr><th>感想</th><td><%= data.comment || "未入力" %></td></tr>
+  </table>
+
+  <a href="/yoasobi/edit/<%= number %>">編集</a>
+  <a href="/yoasobi/delete/<%= number %>">削除</a>
+  <a href="/yoasobi">楽曲一覧に戻る</a>
+</body>
+</html>

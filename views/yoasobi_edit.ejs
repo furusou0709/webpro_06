@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.title %>の編集</title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+
+  <form action="/yoasobi/update/<%= number %>" method="POST">
+    <p><label>曲名 <input name="title" value="<%= data.title %>" required></label></p>
+    <p><label>発売日 <input type="date" name="releaseDate" value="<%= data.releaseDate %>" required></label></p>
+    <p><label>収録作品 <input name="album" value="<%= data.album %>"></label></p>
+    <p><label>曲の長さ <input name="duration" value="<%= data.duration %>" placeholder="3:33"></label></p>
+    <p><label>原作 <input name="originalWork" value="<%= data.originalWork %>"></label></p>
+    <p><label>感想 <textarea name="comment" rows="4"><%= data.comment %></textarea></label></p>
+    <button type="submit">更新</button>
+  </form>
+
+  <a href="/yoasobi">楽曲一覧に戻る</a>
+</body>
+</html>
