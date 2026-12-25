@@ -271,7 +271,7 @@ const yoasobiSongs = [
     album: "THE BOOK 3",
     duration: "3:33",
     originalWork: "45510",
-    comment: ""
+    comment: "アニメ「【推しの子】」のOP曲で，Billboard JAPANにおいて当時史上最速の144週でストリーミング累計10億回再生を突破．"
   },
   {
     id: 2,
@@ -280,7 +280,34 @@ const yoasobiSongs = [
     album: "THE BOOK 3",
     duration: "3:14",
     originalWork: "奏送",
-    comment: ""
+    comment: "アニメ「葬送のフリーレン」のOP曲で，Billboard JAPANにおいてチャートイン15週目でストリーミング累計1億回再生を突破．"
+  },
+  {
+    id: 3,
+    title: "夜に駆ける",
+    releaseDate: "2019-12-15",
+    album: "THE BOOK",
+    duration: "4:21",
+    originalWork: "タナトスの誘惑",
+    comment: "YOASOBIのデビュー曲で，Billboard JAPAN史上初となるストリーミング累計10億回再生を達成．"
+  },
+  {
+    id: 4,
+    title: "怪物",
+    releaseDate: "2021-01-06",
+    album: "THE BOOK 2",
+    duration: "3:26",
+    originalWork: "自分の胸に自分の耳を押し当てて",
+    comment: "アニメ「BEASTARS」第2期のOP曲で，第36回日本ゴールドディスク大賞のダウンロード部門で邦楽の年間最優秀楽曲に選ばれた．"
+  },
+  {
+    id: 5,
+    title: "群青",
+    releaseDate: "2020-09-01",
+    album: "THE BOOK",
+    duration: "4:08",
+    originalWork: "青を味方に。",
+    comment: "ブルボン「アルフォートミニチョコレート」のCM曲で，2021年のNHK紅白歌合戦でも披露された．"
   },
 ];
 
