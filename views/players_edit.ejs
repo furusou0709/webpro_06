@@ -9,13 +9,16 @@
 
   <form action="/players/update/<%= number %>" method="POST">
     <p><label>選手名 <input name="name" value="<%= data.name %>" required></label></p>
+    <p><label>背番号 <input type="text" name="uniformNumber" value="<%= data.uniformNumber %>" required></label></p>
     <p><label>所属チーム <input name="team" value="<%= data.team %>" required></label></p>
     <p><label>守備位置 <input name="position" value="<%= data.position %>" required></label></p>
     <p><label>年度 <input type="number" name="year" value="<%= data.year %>" required></label></p>
     <p><label>出場試合数 <input type="number" name="games" value="<%= data.games %>" required></label></p>
     <p><label>打率 <input type="number" name="average" step="0.001" value="<%= data.average %>" required></label></p>
+    <p><label>安打数 <input type="number" name="hits" min="0" value="<%= data.hits %>" required></label></p>
     <p><label>本塁打数 <input type="number" name="homeRuns" value="<%= data.homeRuns %>" required></label></p>
     <p><label>打点 <input type="number" name="rbi" value="<%= data.rbi %>" required></label></p>
+    <p><label>盗塁数 <input type="number" name="stolenBases" min="0" value="<%= data.stolenBases %>" required></label></p>
     <input type="submit" value="更新">
   </form>
 

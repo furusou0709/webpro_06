@@ -8,13 +8,16 @@
   <h2><%= data.name %>の打撃成績</h2>
 
   <table>
+    <tr><th>背番号</th><td><%= data.uniformNumber %></td></tr>
     <tr><th>所属チーム</th><td><%= data.team %></td></tr>
     <tr><th>守備位置</th><td><%= data.position %></td></tr>
     <tr><th>年度</th><td><%= data.year %></td></tr>
     <tr><th>出場試合数</th><td><%= data.games %></td></tr>
     <tr><th>打率</th><td><%= data.average.toFixed(3) %></td></tr>
+    <tr><th>安打数</th><td><%= data.hits %></td></tr>
     <tr><th>本塁打数</th><td><%= data.homeRuns %></td></tr>
     <tr><th>打点</th><td><%= data.rbi %></td></tr>
+    <tr><th>盗塁数</th><td><%= data.stolenBases %></td></tr>
   </table>
 
   <a href="/players/edit/<%= number %>">編集</a>

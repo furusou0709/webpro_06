@@ -45,26 +45,121 @@ const players = [
   {
     id: 1,
     name: "藤原 恭大",
+    uniformNumber: "1",
     team: "千葉ロッテマリーンズ",
     position: "外野手",
     year: 2026,
     games: 108,
     average: 0.253,
+    hits: 103,
     homeRuns: 8,
-    rbi: 40
+    rbi: 40,
+    stolenBases: 12
   },
   {
     id: 2,
     name: "西川 史礁",
+    uniformNumber: "6",
     team: "千葉ロッテマリーンズ",
     position: "外野手",
     year: 2026,
     games: 136,
     average: 0.290,
+    hits: 155,
     homeRuns: 8,
-    rbi: 53
+    rbi: 53,
+    stolenBases: 2
+  },
+  {
+    id: 3,
+    name: "山口 航輝",
+    uniformNumber: "51",
+    team: "千葉ロッテマリーンズ",
+    position: "外野手",
+    year: 2026,
+    games: 113,
+    average: 0.277,
+    hits: 114,
+    homeRuns: 38,
+    rbi: 81,
+    stolenBases: 0
+  },
+  {
+    id: 4,
+    name: "小川 龍成",
+    uniformNumber: "57",
+    team: "千葉ロッテマリーンズ",
+    position: "内野手",
+    year: 2026,
+    games: 140,
+    average: 0.256,
+    hits: 120,
+    homeRuns: 2,
+    rbi: 23,
+    stolenBases: 8
+  },
+  {
+    id: 5,
+    name: "佐藤 都志也",
+    uniformNumber: "32",
+    team: "千葉ロッテマリーンズ",
+    position: "捕手",
+    year: 2026,
+    games: 132,
+    average: 0.225,
+    hits: 91,
+    homeRuns: 18,
+    rbi: 57,
+    stolenBases: 1
+  },
+  {
+    id: 6,
+    name: "ソト",
+    uniformNumber: "99",
+    team: "千葉ロッテマリーンズ",
+    position: "内野手",
+    year: 2026,
+    games: 115,
+    average: 0.221,
+    hits: 75,
+    homeRuns: 17,
+    rbi: 47,
+    stolenBases: 0
+  },
+  {
+    id: 7,
+    name: "寺地 隆成",
+    uniformNumber: "65",
+    team: "千葉ロッテマリーンズ",
+    position: "捕手",
+    year: 2026,
+    games: 105,
+    average: 0.224,
+    hits: 79,
+    homeRuns: 5,
+    rbi: 30,
+    stolenBases: 0
   },
 ];
+
+function getPlayerFormError(body) {
+  if (!body || typeof body.uniformNumber !== "string" || body.uniformNumber.trim() === "") {
+    return "背番号を入力してください．";
+  }
+
+  for (const value of [body.hits, body.stolenBases]) {
+    if (typeof value !== "string" || value.trim() === "") {
+      return "安打数と盗塁数を入力してください．";
+    }
+
+    const count = Number(value);
+    if (count < 0 || count % 1 !== 0) {
+      return "安打数と盗塁数は0以上の整数で入力してください．";
+    }
+  }
+
+  return "";
+}
 
 app.get("/players", (req, res) => {
   res.render("players", { data: players });
@@ -86,6 +181,11 @@ app.get("/players/:number", (req, res) => {
 });
 
 app.post("/players", (req, res) => {
+  const error = getPlayerFormError(req.body);
+  if (error) {
+    return res.status(400).send(error);
+  }
+
   let id = 1;
 
   for (const player of players) {
@@ -97,13 +197,16 @@ app.post("/players", (req, res) => {
   const newPlayer = {
     id,
     name: req.body.name,
+    uniformNumber: req.body.uniformNumber.trim(),
     team: req.body.team,
     position: req.body.position,
     year: Number(req.body.year),
     games: Number(req.body.games),
     average: Number(req.body.average),
+    hits: Number(req.body.hits),
     homeRuns: Number(req.body.homeRuns),
-    rbi: Number(req.body.rbi)
+    rbi: Number(req.body.rbi),
+    stolenBases: Number(req.body.stolenBases)
   };
 
   players.push(newPlayer);
@@ -129,14 +232,22 @@ app.post("/players/update/:number", (req, res) => {
     return res.status(404).send("選手が見つかりません．");
   }
 
+  const error = getPlayerFormError(req.body);
+  if (error) {
+    return res.status(400).send(error);
+  }
+
   player.name = req.body.name;
+  player.uniformNumber = req.body.uniformNumber.trim();
   player.team = req.body.team;
   player.position = req.body.position;
   player.year = Number(req.body.year);
   player.games = Number(req.body.games);
   player.average = Number(req.body.average);
+  player.hits = Number(req.body.hits);
   player.homeRuns = Number(req.body.homeRuns);
   player.rbi = Number(req.body.rbi);
+  player.stolenBases = Number(req.body.stolenBases);
 
   res.redirect("/players");
 });
