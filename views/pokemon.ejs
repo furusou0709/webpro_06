@@ -11,11 +11,12 @@
     <p>登録された作品はありません．</p>
   <% } else { %>
     <table>
-      <tr><th>作品名</th><th>発売年</th><th>対応機種</th></tr>
+      <tr><th>作品名</th><th>世代</th><th>発売年</th><th>対応機種</th></tr>
       <% let number = 0; %>
       <% for (const game of data) { %>
         <tr>
           <td><a href="/pokemon/<%= number %>"><%= game.title %></a></td>
+          <td>第<%= game.generation %>世代</td>
           <td><%= game.releaseYear %>年</td>
           <td><%= game.platform %></td>
         </tr>

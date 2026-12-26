@@ -424,29 +424,108 @@ const pokemonGames = [
   {
     id: 1,
     title: "ポケットモンスター 赤",
+    generation: 1,
     releaseYear: 1996,
     platform: "ゲームボーイ",
     region: "カントー地方",
     starters: "フシギダネ・ヒトカゲ・ゼニガメ",
-    features: "通信ケーブルを使ってポケモンを交換できる．",
-    comment: ""
+    features: "通信ケーブルを使って，友達とポケモンを交換できる．",
+    coverPokemon: "リザードン"
   },
   {
     id: 2,
     title: "ポケットモンスター 金",
+    generation: 2,
     releaseYear: 1999,
     platform: "ゲームボーイ・ゲームボーイカラー",
     region: "ジョウト地方",
     starters: "チコリータ・ヒノアラシ・ワニノコ",
-    features: "前作のポケモンに新しい進化先が加わった．",
-    comment: ""
+    features: "前作に登場したポケモンの一部に，新しい進化先が加わった．",
+    coverPokemon: "ホウオウ"
+  },
+  {
+    id: 3,
+    title: "ポケットモンスター ルビー",
+    generation: 3,
+    releaseYear: 2002,
+    platform: "ゲームボーイアドバンス",
+    region: "ホウエン地方",
+    starters: "キモリ・アチャモ・ミズゴロウ",
+    features: "ポケモンの特性と，2匹ずつ出して戦うダブルバトルが登場した．",
+    coverPokemon: "グラードン"
+  },
+  {
+    id: 4,
+    title: "ポケットモンスター ダイヤモンド",
+    generation: 4,
+    releaseYear: 2006,
+    platform: "ニンテンドーDS",
+    region: "シンオウ地方",
+    starters: "ナエトル・ヒコザル・ポッチャマ",
+    features: "Wi-Fi通信を使って，遠くの人ともポケモンの交換や対戦ができた．",
+    coverPokemon: "ディアルガ"
+  },
+  {
+    id: 5,
+    title: "ポケットモンスター ブラック",
+    generation: 5,
+    releaseYear: 2010,
+    platform: "ニンテンドーDS",
+    region: "イッシュ地方",
+    starters: "ツタージャ・ポカブ・ミジュマル",
+    features: "現実の1か月ごとに季節が変わり，通れる場所や出会えるポケモンが変化する．",
+    coverPokemon: "レシラム"
+  },
+  {
+    id: 6,
+    title: "ポケットモンスター X",
+    generation: 6,
+    releaseYear: 2013,
+    platform: "ニンテンドー3DS",
+    region: "カロス地方",
+    starters: "ハリマロン・フォッコ・ケロマツ",
+    features: "一部のポケモンがバトル中に姿や能力を変えるメガシンカが登場した．",
+    coverPokemon: "ゼルネアス"
+  },
+  {
+    id: 7,
+    title: "ポケットモンスター サン",
+    generation: 7,
+    releaseYear: 2016,
+    platform: "ニンテンドー3DS",
+    region: "アローラ地方",
+    starters: "モクロー・ニャビー・アシマリ",
+    features: "1回のバトルで一度だけ使える強力な技「Zワザ」が登場した．",
+    coverPokemon: "ソルガレオ"
+  },
+  {
+    id: 8,
+    title: "ポケットモンスター ソード",
+    generation: 8,
+    releaseYear: 2019,
+    platform: "Nintendo Switch",
+    region: "ガラル地方",
+    starters: "サルノリ・ヒバニー・メッソン",
+    features: "特定の場所でポケモンが巨大化するダイマックスが登場した．",
+    coverPokemon: "ザシアン"
+  },
+  {
+    id: 9,
+    title: "ポケットモンスター スカーレット",
+    generation: 9,
+    releaseYear: 2022,
+    platform: "Nintendo Switch",
+    region: "パルデア地方",
+    starters: "ニャオハ・ホゲータ・クワッス",
+    features: "ポケモンが宝石のように輝き，テラタイプになるテラスタルが登場した．",
+    coverPokemon: "コライドン"
   }
 ];
 
 function getPokemonFormError(body) {
   const values = [
-    body.title, body.releaseYear, body.platform, body.region,
-    body.starters, body.features, body.comment
+    body.title, body.generation, body.releaseYear, body.platform,
+    body.region, body.starters, body.features, body.coverPokemon
   ];
 
   for (const value of values) {
@@ -455,7 +534,12 @@ function getPokemonFormError(body) {
     }
   }
 
+  const generation = Number(body.generation);
   const year = Number(body.releaseYear);
+
+  if (generation < 1 || generation % 1 !== 0) {
+    return "世代は1以上の整数で入力してください．";
+  }
 
   if (body.title.trim() === "" || body.platform.trim() === "" ||
       year < 1 || year % 1 !== 0) {
@@ -503,12 +587,13 @@ app.post("/pokemon", (req, res) => {
   const newGame = {
     id: id,
     title: body.title.trim(),
+    generation: Number(body.generation),
     releaseYear: Number(body.releaseYear),
     platform: body.platform.trim(),
     region: body.region,
     starters: body.starters,
     features: body.features,
-    comment: body.comment
+    coverPokemon: body.coverPokemon.trim()
   };
 
   pokemonGames.push(newGame);
@@ -542,12 +627,13 @@ app.post("/pokemon/update/:number", (req, res) => {
   }
 
   game.title = body.title.trim();
+  game.generation = Number(body.generation);
   game.releaseYear = Number(body.releaseYear);
   game.platform = body.platform.trim();
   game.region = body.region;
   game.starters = body.starters;
   game.features = body.features;
-  game.comment = body.comment;
+  game.coverPokemon = body.coverPokemon.trim();
 
   res.redirect("/pokemon");
 });

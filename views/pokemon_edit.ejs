@@ -9,12 +9,13 @@
 
   <form action="/pokemon/update/<%= number %>" method="POST">
     <p><label>作品名 <input name="title" value="<%= data.title %>" required></label></p>
+    <p><label>世代 <input type="number" name="generation" min="1" value="<%= data.generation %>" required></label></p>
     <p><label>発売年 <input type="number" name="releaseYear" min="1" value="<%= data.releaseYear %>" required></label></p>
     <p><label>対応機種 <input name="platform" value="<%= data.platform %>" required></label></p>
     <p><label>舞台の地方 <input name="region" value="<%= data.region %>"></label></p>
     <p><label>最初に選べるポケモン <input name="starters" value="<%= data.starters %>"></label></p>
     <p><label>作品の特徴 <textarea name="features" rows="4"><%= data.features %></textarea></label></p>
-    <p><label>感想 <textarea name="comment" rows="4"><%= data.comment %></textarea></label></p>
+    <p><label>パッケージを飾るポケモン <input name="coverPokemon" value="<%= data.coverPokemon %>"></label></p>
     <button type="submit">更新</button>
   </form>
 
