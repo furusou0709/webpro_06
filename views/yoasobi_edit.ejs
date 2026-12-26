@@ -7,7 +7,7 @@
 <body>
   <h2><%= data.title %>の編集</h2>
 
-  <form action="/yoasobi/update/<%= number %>" method="POST">
+  <form action="/yoasobi/update/<%= data.id %>" method="POST">
     <p><label>曲名 <input name="title" value="<%= data.title %>" required></label></p>
     <p><label>発売日 <input type="date" name="releaseDate" value="<%= data.releaseDate %>" required></label></p>
     <p><label>収録作品 <input name="album" value="<%= data.album %>"></label></p>

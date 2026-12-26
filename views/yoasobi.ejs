@@ -12,13 +12,11 @@
   <% } else { %>
     <table>
       <tr><th>曲名</th><th>発売日</th></tr>
-      <% let number = 0; %>
       <% for (const song of data) { %>
         <tr>
-          <td><a href="/yoasobi/<%= number %>"><%= song.title %></a></td>
+          <td><a href="/yoasobi/<%= song.id %>"><%= song.title %></a></td>
           <td><%= song.releaseDate %></td>
         </tr>
-        <% number += 1; %>
       <% } %>
     </table>
   <% } %>

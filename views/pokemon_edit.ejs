@@ -7,7 +7,7 @@
 <body>
   <h2><%= data.title %>の編集</h2>
 
-  <form action="/pokemon/update/<%= number %>" method="POST">
+  <form action="/pokemon/update/<%= data.id %>" method="POST">
     <p><label>作品名 <input name="title" value="<%= data.title %>" required></label></p>
     <p><label>世代 <input type="number" name="generation" min="1" value="<%= data.generation %>" required></label></p>
     <p><label>発売年 <input type="number" name="releaseYear" min="1" value="<%= data.releaseYear %>" required></label></p>
@@ -19,6 +19,6 @@
     <button type="submit">更新</button>
   </form>
 
-  <a href="/pokemon/<%= number %>">作品詳細に戻る</a>
+  <a href="/pokemon/<%= data.id %>">作品詳細に戻る</a>
 </body>
 </html>

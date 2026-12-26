@@ -15,8 +15,8 @@
     <tr><th>楽曲紹介</th><td><%= data.comment || "未入力" %></td></tr>
   </table>
 
-  <a href="/yoasobi/edit/<%= number %>">編集</a>
-  <a href="/yoasobi/delete/<%= number %>">削除</a>
+  <a href="/yoasobi/edit/<%= data.id %>">編集</a>
+  <a href="/yoasobi/delete/<%= data.id %>">削除</a>
   <a href="/yoasobi">楽曲一覧に戻る</a>
 </body>
 </html>

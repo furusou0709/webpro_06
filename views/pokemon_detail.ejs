@@ -17,8 +17,8 @@
     <tr><th>パッケージを飾るポケモン</th><td><%= data.coverPokemon || "未入力" %></td></tr>
   </table>
 
-  <a href="/pokemon/edit/<%= number %>">編集</a>
-  <a href="/pokemon/delete/<%= number %>">削除</a>
+  <a href="/pokemon/edit/<%= data.id %>">編集</a>
+  <a href="/pokemon/delete/<%= data.id %>">削除</a>
   <a href="/pokemon">作品一覧に戻る</a>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <body>
   <h2>選手の編集</h2>
 
-  <form action="/players/update/<%= number %>" method="POST">
+  <form action="/players/update/<%= data.id %>" method="POST">
     <p><label>選手名 <input name="name" value="<%= data.name %>" required></label></p>
     <p><label>背番号 <input type="text" name="uniformNumber" value="<%= data.uniformNumber %>" required></label></p>
     <p><label>所属チーム <input name="team" value="<%= data.team %>" required></label></p>

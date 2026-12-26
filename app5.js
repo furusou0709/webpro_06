@@ -142,12 +142,28 @@ const players = [
   },
 ];
 
+let nextPlayerId = 1;
+for (const player of players) {
+  if (player.id >= nextPlayerId) {
+    nextPlayerId = player.id + 1;
+  }
+}
+
+function getPlayerIndex(id) {
+  for (let i = 0; i < players.length; i++) {
+    if (String(players[i].id) === id) {
+      return i;
+    }
+  }
+  return -1;
+}
+
 function getPlayerFormError(body) {
   if (!body || typeof body.uniformNumber !== "string" || body.uniformNumber.trim() === "") {
     return "背番号を入力してください．";
   }
 
-    if (typeof body.name !== "string" || body.name.trim() === "") {
+  if (typeof body.name !== "string" || body.name.trim() === "") {
     return "選手名を入力してください．";
   }
 
@@ -181,15 +197,13 @@ app.get("/players/create", (req, res) => {
   res.redirect("/public/players_new.html");
 });
 
-app.get("/players/:number", (req, res) => {
-  const number = Number(req.params.number);
-  const player = players[number];
-
-  if (!player) {
+app.get("/players/:id", (req, res) => {
+  const index = getPlayerIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("選手が見つかりません．");
   }
 
-  res.render("players_detail", { data: player, number });
+  res.render("players_detail", { data: players[index] });
 });
 
 app.post("/players", (req, res) => {
@@ -198,20 +212,13 @@ app.post("/players", (req, res) => {
     return res.status(400).send(error);
   }
 
-  let id = 1;
-
-  for (const player of players) {
-    if (player.id >= id) {
-      id = player.id + 1;
-    }
-  }
-
   const newPlayer = {
-    id,
+    id: nextPlayerId,
     name: req.body.name.trim(),
     uniformNumber: req.body.uniformNumber.trim(),
     team: req.body.team.trim(),
-    position: req.body.position.trim(),    year: Number(req.body.year),
+    position: req.body.position.trim(),
+    year: Number(req.body.year),
     games: Number(req.body.games),
     average: Number(req.body.average),
     hits: Number(req.body.hits),
@@ -221,25 +228,23 @@ app.post("/players", (req, res) => {
   };
 
   players.push(newPlayer);
+  nextPlayerId += 1;
+
   res.redirect("/players");
 });
 
-app.get("/players/edit/:number", (req, res) => {
-  const number = Number(req.params.number);
-  const player = players[number];
-
-  if (!player) {
+app.get("/players/edit/:id", (req, res) => {
+  const index = getPlayerIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("選手が見つかりません．");
   }
 
-  res.render("players_edit", { data: player, number });
+  res.render("players_edit", { data: players[index] });
 });
 
-app.post("/players/update/:number", (req, res) => {
-  const number = Number(req.params.number);
-  const player = players[number];
-
-  if (!player) {
+app.post("/players/update/:id", (req, res) => {
+  const index = getPlayerIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("選手が見つかりません．");
   }
 
@@ -248,10 +253,12 @@ app.post("/players/update/:number", (req, res) => {
     return res.status(400).send(error);
   }
 
+  const player = players[index];
   player.name = req.body.name.trim();
   player.uniformNumber = req.body.uniformNumber.trim();
   player.team = req.body.team.trim();
-  player.position = req.body.position.trim();  player.year = Number(req.body.year);
+  player.position = req.body.position.trim();
+  player.year = Number(req.body.year);
   player.games = Number(req.body.games);
   player.average = Number(req.body.average);
   player.hits = Number(req.body.hits);
@@ -262,14 +269,16 @@ app.post("/players/update/:number", (req, res) => {
   res.redirect("/players");
 });
 
-app.get("/players/delete/:number", (req, res) => {
-  const number = Number(req.params.number);
-
-  if (!players[number]) {
+app.get("/players/delete/:id", (req, res) => {
+  const index = getPlayerIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("選手が見つかりません．");
   }
 
-  players.splice(number, 1);
+  if (req.method === "GET") {
+    players.splice(index, 1);
+  }
+
   res.redirect("/players");
 });
 
@@ -321,6 +330,22 @@ const yoasobiSongs = [
   },
 ];
 
+let nextSongId = 1;
+for (const song of yoasobiSongs) {
+  if (song.id >= nextSongId) {
+    nextSongId = song.id + 1;
+  }
+}
+
+function getSongIndex(id) {
+  for (let i = 0; i < yoasobiSongs.length; i++) {
+    if (String(yoasobiSongs[i].id) === id) {
+      return i;
+    }
+  }
+  return -1;
+}
+
 function isValidSongForm(body) {
   if (!body) {
     return false;
@@ -348,15 +373,13 @@ app.get("/yoasobi/create", (req, res) => {
   res.redirect("/public/yoasobi_new.html");
 });
 
-app.get("/yoasobi/:number", (req, res) => {
-  const number = Number(req.params.number);
-  const song = yoasobiSongs[number];
-
-  if (!song) {
+app.get("/yoasobi/:id", (req, res) => {
+  const index = getSongIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("楽曲が見つかりません．");
   }
 
-  res.render("yoasobi_detail", { data: song, number });
+  res.render("yoasobi_detail", { data: yoasobiSongs[index] });
 });
 
 app.post("/yoasobi", (req, res) => {
@@ -364,16 +387,8 @@ app.post("/yoasobi", (req, res) => {
     return res.status(400).send("曲名と発売日を入力してください．");
   }
 
-  let id = 1;
-
-  for (const song of yoasobiSongs) {
-    if (song.id >= id) {
-      id = song.id + 1;
-    }
-  }
-
   const newSong = {
-    id: id,
+    id: nextSongId,
     title: req.body.title.trim(),
     releaseDate: req.body.releaseDate,
     album: req.body.album,
@@ -383,25 +398,23 @@ app.post("/yoasobi", (req, res) => {
   };
 
   yoasobiSongs.push(newSong);
+  nextSongId += 1;
+
   res.redirect("/yoasobi");
 });
 
-app.get("/yoasobi/edit/:number", (req, res) => {
-  const number = Number(req.params.number);
-  const song = yoasobiSongs[number];
-
-  if (!song) {
+app.get("/yoasobi/edit/:id", (req, res) => {
+  const index = getSongIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("楽曲が見つかりません．");
   }
 
-  res.render("yoasobi_edit", { data: song, number });
+  res.render("yoasobi_edit", { data: yoasobiSongs[index] });
 });
 
-app.post("/yoasobi/update/:number", (req, res) => {
-  const number = Number(req.params.number);
-  const song = yoasobiSongs[number];
-
-  if (!song) {
+app.post("/yoasobi/update/:id", (req, res) => {
+  const index = getSongIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("楽曲が見つかりません．");
   }
 
@@ -409,6 +422,7 @@ app.post("/yoasobi/update/:number", (req, res) => {
     return res.status(400).send("曲名と発売日を入力してください．");
   }
 
+  const song = yoasobiSongs[index];
   song.title = req.body.title.trim();
   song.releaseDate = req.body.releaseDate;
   song.album = req.body.album;
@@ -419,14 +433,16 @@ app.post("/yoasobi/update/:number", (req, res) => {
   res.redirect("/yoasobi");
 });
 
-app.get("/yoasobi/delete/:number", (req, res) => {
-  const number = Number(req.params.number);
-
-  if (!yoasobiSongs[number]) {
+app.get("/yoasobi/delete/:id", (req, res) => {
+  const index = getSongIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("楽曲が見つかりません．");
   }
 
-  yoasobiSongs.splice(number, 1);
+  if (req.method === "GET") {
+    yoasobiSongs.splice(index, 1);
+  }
+
   res.redirect("/yoasobi");
 });
 
@@ -532,6 +548,22 @@ const pokemonGames = [
   }
 ];
 
+let nextPokemonId = 1;
+for (const game of pokemonGames) {
+  if (game.id >= nextPokemonId) {
+    nextPokemonId = game.id + 1;
+  }
+}
+
+function getPokemonIndex(id) {
+  for (let i = 0; i < pokemonGames.length; i++) {
+    if (String(pokemonGames[i].id) === id) {
+      return i;
+    }
+  }
+  return -1;
+}
+
 function getPokemonFormError(body) {
   const values = [
     body.title, body.generation, body.releaseYear, body.platform,
@@ -567,35 +599,24 @@ app.get("/pokemon/create", (req, res) => {
   res.redirect("/public/pokemon_new.html");
 });
 
-app.get("/pokemon/:number", (req, res) => {
-  const number = Number(req.params.number);
-  const game = pokemonGames[number];
-
-  if (!game) {
+app.get("/pokemon/:id", (req, res) => {
+  const index = getPokemonIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("作品が見つかりません．");
   }
 
-  res.render("pokemon_detail", { data: game, number: number });
+  res.render("pokemon_detail", { data: pokemonGames[index] });
 });
 
 app.post("/pokemon", (req, res) => {
   const body = req.body || {};
   const error = getPokemonFormError(body);
-
   if (error) {
     return res.status(400).send(error);
   }
 
-  let id = 1;
-
-  for (const game of pokemonGames) {
-    if (game.id >= id) {
-      id = game.id + 1;
-    }
-  }
-
   const newGame = {
-    id: id,
+    id: nextPokemonId,
     title: body.title.trim(),
     generation: Number(body.generation),
     releaseYear: Number(body.releaseYear),
@@ -607,35 +628,33 @@ app.post("/pokemon", (req, res) => {
   };
 
   pokemonGames.push(newGame);
+  nextPokemonId += 1;
+
   res.redirect("/pokemon");
 });
 
-app.get("/pokemon/edit/:number", (req, res) => {
-  const number = Number(req.params.number);
-  const game = pokemonGames[number];
-
-  if (!game) {
+app.get("/pokemon/edit/:id", (req, res) => {
+  const index = getPokemonIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("作品が見つかりません．");
   }
 
-  res.render("pokemon_edit", { data: game, number: number });
+  res.render("pokemon_edit", { data: pokemonGames[index] });
 });
 
-app.post("/pokemon/update/:number", (req, res) => {
-  const number = Number(req.params.number);
-  const game = pokemonGames[number];
-
-  if (!game) {
+app.post("/pokemon/update/:id", (req, res) => {
+  const index = getPokemonIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("作品が見つかりません．");
   }
 
   const body = req.body || {};
   const error = getPokemonFormError(body);
-
   if (error) {
     return res.status(400).send(error);
   }
 
+  const game = pokemonGames[index];
   game.title = body.title.trim();
   game.generation = Number(body.generation);
   game.releaseYear = Number(body.releaseYear);
@@ -648,16 +667,15 @@ app.post("/pokemon/update/:number", (req, res) => {
   res.redirect("/pokemon");
 });
 
-app.get("/pokemon/delete/:number", (req, res) => {
-  const number = Number(req.params.number);
-
-  if (String(number) !== req.params.number || !pokemonGames[number]) {
+app.get("/pokemon/delete/:id", (req, res) => {
+  const index = getPokemonIndex(req.params.id);
+  if (index === -1) {
     return res.status(404).send("作品が見つかりません．");
   }
 
   // HEADでのアクセスでは作品を削除しない．
   if (req.method === "GET") {
-    pokemonGames.splice(number, 1);
+    pokemonGames.splice(index, 1);
   }
 
   res.redirect("/pokemon");

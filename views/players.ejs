@@ -9,15 +9,13 @@
 
   <table>
     <tr><th>選手名</th><th>背番号</th><th>所属チーム</th><th>守備位置</th></tr>
-    <% let number = 0; %>
     <% for (const row of data) { %>
       <tr>
-        <td><a href="/players/<%= number %>"><%= row.name %></a></td>
+        <td><a href="/players/<%= row.id %>"><%= row.name %></a></td>
         <td><%= row.uniformNumber %></td>
         <td><%= row.team %></td>
         <td><%= row.position %></td>
       </tr>
-      <% number += 1; %>
     <% } %>
   </table>
 
