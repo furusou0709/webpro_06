@@ -147,6 +147,18 @@ function getPlayerFormError(body) {
     return "背番号を入力してください．";
   }
 
+    if (typeof body.name !== "string" || body.name.trim() === "") {
+    return "選手名を入力してください．";
+  }
+
+  if (typeof body.team !== "string" || body.team.trim() === "") {
+    return "所属チームを入力してください．";
+  }
+
+  if (typeof body.position !== "string" || body.position.trim() === "") {
+    return "守備位置を入力してください．";
+  }
+
   for (const value of [body.hits, body.stolenBases]) {
     if (typeof value !== "string" || value.trim() === "") {
       return "安打数と盗塁数を入力してください．";
@@ -196,11 +208,10 @@ app.post("/players", (req, res) => {
 
   const newPlayer = {
     id,
-    name: req.body.name,
+    name: req.body.name.trim(),
     uniformNumber: req.body.uniformNumber.trim(),
-    team: req.body.team,
-    position: req.body.position,
-    year: Number(req.body.year),
+    team: req.body.team.trim(),
+    position: req.body.position.trim(),    year: Number(req.body.year),
     games: Number(req.body.games),
     average: Number(req.body.average),
     hits: Number(req.body.hits),
@@ -237,11 +248,10 @@ app.post("/players/update/:number", (req, res) => {
     return res.status(400).send(error);
   }
 
-  player.name = req.body.name;
+  player.name = req.body.name.trim();
   player.uniformNumber = req.body.uniformNumber.trim();
-  player.team = req.body.team;
-  player.position = req.body.position;
-  player.year = Number(req.body.year);
+  player.team = req.body.team.trim();
+  player.position = req.body.position.trim();  player.year = Number(req.body.year);
   player.games = Number(req.body.games);
   player.average = Number(req.body.average);
   player.hits = Number(req.body.hits);
